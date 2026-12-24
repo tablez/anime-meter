@@ -50,6 +50,7 @@ function overlap(){
 fetch('data.json').then(r=>r.json()).then(data=>{
  D=data
  for(let x of D){
+ x.img = 'covers/' + x.i + '.jpg'
  (groups[x.n]??=[]).push(x)
  x.search=x.n+x.title+x.cast.map(c=>c[0]+c[2]+nameOf(c[0])+nameOf(c[2])).join('')
  for(let c of x.cast){c.from=x.i;C[c[5]]??=c}
